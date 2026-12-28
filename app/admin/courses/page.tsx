@@ -1,3 +1,4 @@
+// test: AI reads only changed files
 import prisma from '@/lib/prisma'
 import CourseClient from './CourseClient'
 
