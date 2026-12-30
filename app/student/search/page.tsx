@@ -14,18 +14,13 @@ async function getStudentInfo() {
 
     if (token) {
       try {
-        const decoded = jwt.decode(token) as any
+        const decoded = jwt.verify(token, process.env.JWT_SECRET!) as any
         studentId = decoded?.id || decoded?.studentId || decoded?.sub
         nationalId = decoded?.nationalId
       } catch (e) {}
     }
 
-    if (!studentId) {
-      studentId =
-        cookieStore.get('student_id')?.value ||
-        cookieStore.get('studentId')?.value ||
-        cookieStore.get('userId')?.value
-    }
+    if (!studentId) return null
 
     const orConditions = [
       studentId ? { Studentsid: studentId } : null,
